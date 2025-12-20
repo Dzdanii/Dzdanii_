@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Dzdanii</title>
+
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+<!-- Pantalla CLICK PARA ENTRAR -->
+<div id="enterScreen">
+  <div class="enter-content">
+    <h1>Haz click para entrar</h1>
+    <p><i class="fas fa-headphones"></i> Activar música</p>
+  </div>
+</div>
+
+<!-- Video de fondo -->
+<video id="bgVideo" autoplay muted loop>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- Música -->
+<audio id="bgMusic" loop>
+  <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón música -->
+<button class="music-btn" onclick="toggleMedia()">
+  <i id="icon" class="fas fa-volume-mute"></i>
+</button>
+
+<!-- CARD -->
+<div class="card">
+  <img src="logo.png" class="logo">
+
+  <h1>Dzdanii_</h1>
+  <p>Streamer • Gamer • Creador De Contenido</p>
+
+  <div class="icons">
+   <a href="https://www.instagram.com/dzdanii_/" class="icon"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.paypal.me/EduardDiaz405" class="icon"><i class="fab fa-paypal"></i></a>
+    <a href="https://discord.gg/cgFMbCGZrf" class="icon"><i class="fab fa-discord"></i></a>
+    <a href="https://www.tiktok.com/@dzdaniii_" class="icon"><i class="fab fa-tiktok"></i></a>
+  </div>
+
+  <div class="footer-text">
+    © 2025 · Dzdanii_
+  </div>
+</div>
+
+<!-- CANVAS NIEVE -->
+<canvas id="snow"></canvas>
+
+<!-- SCRIPTS -->
+<script>
+const music = document.getElementById("bgMusic");
+const video = document.getElementById("bgVideo");
+const icon = document.getElementById("icon");
+const enterScreen = document.getElementById("enterScreen");
+
+let playing = false;
+
+// Click para entrar
+enterScreen.addEventListener("click", () => {
+  music.play();
+  video.play();
+  icon.className = "fas fa-volume-up";
+  playing = true;
+  enterScreen.style.display = "none";
+});
+
+// Botón música
+function toggleMedia(){
+  if(!playing){
+    music.play();
+    video.play();
+    icon.className = "fas fa-volume-up";
+    playing = true;
+  }else{
+    music.pause();
+    video.pause();
+    icon.className = "fas fa-volume-mute";
+    playing = false;
+  }
+}
+</script>
+
+<!-- NIEVE -->
+<script>
+const canvas = document.getElementById("snow");
+const ctx = canvas.getContext("2d");
+
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+
+window.addEventListener("resize", () => {
+  w = canvas.width = window.innerWidth;
+  h = canvas.height = window.innerHeight;
+});
+
+const flakes = [];
+
+for(let i = 0; i < 80; i++){
+  flakes.push({
+    x: Math.random() * w,
+    y: Math.random() * h,
+    r: Math.random() * 2 + 1,
+    d: Math.random() + 1
+  });
+}
+
+let angle = 0;
+
+function drawSnow(){
+  ctx.clearRect(0,0,w,h);
+  ctx.fillStyle = "rgba(255,255,255,0.8)";
+  ctx.beginPath();
+
+  flakes.forEach(f => {
+    ctx.moveTo(f.x, f.y);
+    ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+  });
+
+  ctx.fill();
+  moveSnow();
+}
+
+function moveSnow(){
+  angle += 0.01;
+  flakes.forEach(f => {
+    f.y += Math.pow(f.d, 2) + 1;
+    f.x += Math.sin(angle) * 0.5;
+
+    if(f.y > h){
+      f.y = 0;
+      f.x = Math.random() * w;
+    }
+  });
+}
+
+function animate(){
+  drawSnow();
+  requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+
+</body>
+</html>
